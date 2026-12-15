@@ -256,6 +256,40 @@
       .step h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
       .step p { margin: 0; color: var(--muted); font-size: .96rem; }
 
+      /* ---------- Cineminha ---------- */
+      .cineminha-card {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+        color: var(--on-navy);
+        border: 2px solid var(--gold-bright);
+        border-radius: 22px;
+        padding: 2rem 1.8rem;
+        display: grid; gap: 1.6rem; align-items: center;
+        box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+      }
+      @media (min-width: 820px) { .cineminha-card { grid-template-columns: 1.25fr .75fr; padding: 2.4rem 2.2rem; } }
+      .cineminha-card .hand { color: var(--gold-bright); font-size: 1.55rem; display: block; margin-bottom: .3rem; }
+      .cineminha-card h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 .6rem; line-height: 1.15; }
+      .cineminha-card p { color: var(--on-navy-muted); margin: 0 0 1rem; font-size: 1.02rem; max-width: 36rem; }
+      .cineminha-card p strong { color: var(--on-navy); }
+      .cineminha-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.3rem; }
+      .cineminha-pills span {
+        background: rgba(227,185,89,.16); border: 1px solid rgba(227,185,89,.55);
+        color: var(--gold-soft); font-weight: 800; font-size: .86rem;
+        padding: .35rem .8rem; border-radius: 999px;
+      }
+      .cineminha-visual {
+        background: rgba(255,255,255,.06); border: 1px solid rgba(247,239,219,.22);
+        border-radius: 18px; padding: 1.5rem 1.3rem; text-align: center;
+      }
+      .cineminha-visual .play-big {
+        width: 4.2rem; height: 4.2rem; border-radius: 999px; margin: 0 auto .9rem;
+        background: var(--gold); color: #23180a; display: grid; place-items: center;
+        box-shadow: 0 12px 28px rgba(201,150,46,.4);
+      }
+      .cineminha-visual b { font-family: "Lora", serif; font-size: 1.25rem; display: block; line-height: 1.25; }
+      .cineminha-visual span { color: var(--on-navy-muted); font-size: .92rem; font-weight: 700; display: block; margin-top: .35rem; }
+
       /* ---------- Plans ---------- */
       .plans-band { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: var(--on-navy); }
       .plans-band .sec-head p { color: var(--on-navy-muted); }
@@ -576,6 +610,30 @@
         </section>
       </div>
 
+      <!-- CINEMINHA COM JESUS -->
+      <section class="block" id="cineminha" style="padding-bottom:0">
+        <div class="wrap">
+          <div class="cineminha-card">
+            <div>
+              <span class="hand">um presente de boas-vindas para a sua família</span>
+              <h2>Cineminha com Jesus</h2>
+              <p>Ao <strong>7.º dia de clube</strong>, abre para a sua família o <strong>Cineminha com Jesus</strong>, o nosso bónus de boas-vindas. Lá dentro encontra as <strong>28 histórias da Bíblia em vídeo</strong>, prontinhas para ver com os pequeninos, no sofá, antes de dormir ou naquele momento gostoso de história em família.</p>
+              <div class="cineminha-pills">
+                <span>Bónus incluído nos dois planos</span>
+                <span>Abre ao 7.º dia</span>
+                <span>28 histórias em vídeo</span>
+              </div>
+              <a class="btn btn-gold" href="#planos">Quero receber este bónus</a>
+            </div>
+            <div class="cineminha-visual" aria-hidden="true">
+              <div class="play-big"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+              <b>Uma sessão de cinema<br />com as histórias da Bíblia</b>
+              <span>Para ver juntinhos, com os heróis que as crianças já conhecem dos livros.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- NOVIDADES -->
       <section class="block" id="novidades">
         <div class="wrap">
@@ -734,6 +792,7 @@
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Os 6 devocionais e cadernos (324 páginas)</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>A coleção Heróis da Fé completa (24 livros ilustrados com jogos)</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>As 15 histórias em livro ilustrado e vídeo</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Bónus de boas-vindas:</strong> Cineminha com Jesus, com as 28 histórias da Bíblia em vídeo (abre ao 7.º dia)</span></li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Calendário devocional novo todos os meses</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Todas as novidades lançadas durante os 12 meses</li>
               </ul>
@@ -749,6 +808,7 @@
               <div class="math">A conta é simples: <b>12 meses (R$ 59,99) + mais 12 meses por metade (R$ 30,00) = R$ 89,99</b> pelos 24 meses. Sem a promoção, dois anos custariam R$ 119,98.</div>
               <ul>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Tudo do plano de 12 meses</strong>, pelo dobro do tempo</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Bónus de boas-vindas:</strong> Cineminha com Jesus, com as 28 histórias da Bíblia em vídeo (abre ao 7.º dia)</span></li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Dois anos de novidades mensais garantidos</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Acompanhe o seu filho dos 3 aos 5, dos 5 aos 7… sem renovar</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Preço de lançamento trancado: renovações futuras não lhe tocam</li>
