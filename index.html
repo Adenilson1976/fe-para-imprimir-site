@@ -741,6 +741,8 @@
             </article>
           </div>
 
+          <p id="pt-note" hidden style="text-align:center;margin:18px auto 0;max-width:640px;font-size:15px;color:#44586e;background:#eef3f8;border:1px solid #d5e0ec;border-radius:10px;padding:10px 16px">Em Portugal: <b>12,29 €</b> por 12 meses ou <b>18,44 €</b> por 24 meses, com IVA incluído. Pagamento com cartão.</p>
+
           <div class="guarantee">
             <div class="seal">
               <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
@@ -1157,6 +1159,18 @@
           var href = a.getAttribute('href');
           a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + extra.join('&'));
         });
+      })();
+    </script>
+    <script>
+      /* Quem chega do anúncio de Portugal (pais=pt): checkout em euros, só cartão, sem CPF. */
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('pais') !== 'pt') return;
+        document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('href').replace('region=br&split=1', 'region=pt'));
+        });
+        var note = document.getElementById('pt-note');
+        if (note) note.hidden = false;
       })();
     </script>
   </body>
