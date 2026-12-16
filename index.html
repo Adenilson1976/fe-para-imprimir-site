@@ -667,7 +667,7 @@
             <div class="step">
               <span class="num">2</span>
               <h3>Entre na área de membros</h3>
-              <p>Recebe o acesso por e-mail logo após a confirmação do pagamento. Tudo organizado pela coleção de 24 livros, pelos volumes e pelos devocionais.</p>
+              <p>Assim que o pagamento é confirmado, você abre membros.feparaimprimir.com.br/ativar, escreve o e-mail da compra e cria a sua senha. Tudo organizado pela coleção de 24 livros, pelos volumes e pelos devocionais.</p>
             </div>
             <div class="step">
               <span class="num">3</span>
@@ -709,7 +709,6 @@
             <h2>Escolha por quanto tempo quer entrar</h2>
             <p>Os dois planos dão acesso a exatamente a mesma biblioteca completa: livros, volumes, devocionais e vídeos. Muda só o tempo de acesso.</p>
           </div>
-          <p class="plans-notice">Estamos preparando a entrada no clube. Deixe o seu recado e avisamos assim que abrir.</p>
           <div class="plans">
             <article class="plan" aria-labelledby="plano-12">
               <h3 id="plano-12">Plano 12 meses</h3>
@@ -724,7 +723,7 @@
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Bônus de boas-vindas:</strong> Cineminha com Jesus, com as 28 histórias da Bíblia em vídeo (abre ao 7.º dia)</span></li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Calendário devocional de 30 dias</li>
               </ul>
-              <a class="btn btn-ghost" href="https://wa.me/351932474316?text=Oi!%20Quero%20ser%20avisada%20quando%20o%20Clube%20F%C3%A9%20para%20Imprimir%20abrir." target="_blank" rel="noopener">Quero ser avisada quando abrir</a>
+              <a class="btn btn-ghost" href="https://pay.kiwify.com.br/0kcOBXG?region=br&split=1" target="_blank" rel="noopener">Quero 12 meses</a>
             </article>
 
             <article class="plan featured" aria-labelledby="plano-24">
@@ -740,7 +739,7 @@
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Acompanhe o seu filho dos 3 aos 5, dos 5 aos 7… sem renovar</li>
                 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Preço de lançamento garantido: renovações futuras não afetam você</li>
               </ul>
-              <a class="btn btn-gold" href="https://wa.me/351932474316?text=Oi!%20Quero%20ser%20avisada%20quando%20o%20Clube%20F%C3%A9%20para%20Imprimir%20abrir." target="_blank" rel="noopener">Quero ser avisada quando abrir</a>
+              <a class="btn btn-gold" href="https://pay.kiwify.com.br/8glg36D?region=br&split=1" target="_blank" rel="noopener">Quero 24 meses</a>
             </article>
           </div>
 
@@ -765,7 +764,7 @@
           <div class="faq" id="faq">
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">Como recebo o acesso depois de entrar para o clube?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg></button>
-              <div class="faq-a"><p>Logo após a confirmação do pagamento, recebe um e-mail com os dados de entrada na área de membros. Lá dentro está tudo organizado por volumes, devocionais e histórias: é só escolher, baixar o PDF e imprimir.</p></div>
+              <div class="faq-a"><p>Assim que o pagamento é confirmado, você abre membros.feparaimprimir.com.br/ativar, escreve o e-mail da compra e cria a sua senha. Lá dentro está tudo organizado por volumes, devocionais e histórias: é só escolher, baixar o PDF e imprimir.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">Posso imprimir quantas vezes quiser?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg></button>
@@ -1132,6 +1131,23 @@
       });
 
       /* Plan buttons link directly to the Kiwify checkouts (see #planos). */
+    </script>
+    <script>
+      /* Repassa os parâmetros utm_ da visita para os dois links de checkout da Kiwify. */
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var extra = [];
+        keys.forEach(function (k) {
+          var v = params.get(k);
+          if (v) extra.push(k + '=' + encodeURIComponent(v));
+        });
+        if (!extra.length) return;
+        document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function (a) {
+          var href = a.getAttribute('href');
+          a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + extra.join('&'));
+        });
+      })();
     </script>
   </body>
 </html>
